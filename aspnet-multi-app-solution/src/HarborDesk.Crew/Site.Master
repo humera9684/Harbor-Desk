@@ -1,0 +1,34 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="HarborDesk.Crew.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crew · Pier &amp; Ledger</title>
+  <link rel="stylesheet" href="<%= ResolveUrl("~/Content/harbor.css") %>" />
+</head>
+<body>
+  <form id="suiteForm" runat="server">
+    <header class="top">
+      <div class="brand">
+        <a href="/Default.aspx">Pier &amp; Ledger</a>
+        <span class="app-name">Crew</span>
+      </div>
+      <nav class="nav" aria-label="Suite">
+        <a href="/Default.aspx" class="<%= NavClass("portal") %>">Portal</a>
+        <a href="/inventory/Default.aspx" class="<%= NavClass("inventory") %>">Inventory</a>
+        <a href="/orders/Default.aspx" class="<%= NavClass("orders") %>">Orders</a>
+        <a href="/support/Default.aspx" class="<%= NavClass("support") %>">Support</a>
+        <a href="/shipping/Default.aspx" class="<%= NavClass("shipping") %>">Shipping</a>
+        <a href="/vendors/Default.aspx" class="<%= NavClass("vendors") %>">Vendors</a>
+        <a href="/crew/Default.aspx" class="<%= NavClass("crew") %>">Crew</a>
+        <a href="/reports/Default.aspx" class="<%= NavClass("reports") %>">Reports</a>
+      </nav>
+    </header>
+    <main class="main">
+      <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+    </main>
+    <footer class="foot">Harbor Desk sample data stays in memory for this session. SQL scripts in database/ describe the warehouse schema.</footer>
+  </form>
+</body>
+</html>

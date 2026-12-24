@@ -1,0 +1,226 @@
+:root {
+  --ink: #1c2b33;
+  --paper: #f4efe6;
+  --card: #fffaf3;
+  --line: #d7cbb8;
+  --copper: #c45c26;
+  --sea: #2f6f6a;
+  --muted: #5d6b73;
+  --danger: #9b2c2c;
+  --ok: #1f6b45;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  line-height: 1.45;
+}
+
+a { color: var(--sea); }
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  background: var(--ink);
+  color: #f7f1e6;
+}
+
+.brand a {
+  color: #f7f1e6;
+  text-decoration: none;
+  font-family: Palatino, "Palatino Linotype", Georgia, serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+}
+
+.app-name {
+  display: inline-block;
+  margin-left: 10px;
+  color: #e7c7b0;
+  font-size: 0.95rem;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav a {
+  color: #f7f1e6;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.nav a.active,
+.nav a:hover {
+  border-color: #e7c7b0;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 18px 48px;
+}
+
+.foot {
+  max-width: 980px;
+  margin: 0 auto 28px;
+  padding: 0 18px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+h1, h2 {
+  font-family: Palatino, "Palatino Linotype", Georgia, serif;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+h2 { margin-top: 22px; }
+
+table { margin: 12px 0 18px; }
+
+.lede { color: var(--muted); margin-top: 0; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.card, .panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.card h2 { font-size: 1.15rem; }
+.card p { margin: 0 0 12px; color: var(--muted); }
+
+.btn, button, input[type="submit"] {
+  appearance: none;
+  border: 0;
+  background: var(--copper);
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  font: inherit;
+}
+
+.btn.secondary {
+  background: var(--sea);
+}
+
+button:disabled, input[type="submit"]:disabled {
+  background: #b7aa9a;
+  cursor: not-allowed;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th { background: #efe6d8; font-weight: 600; }
+
+.muted { color: var(--muted); }
+.ok { color: var(--ok); }
+.danger { color: var(--danger); }
+.low { color: var(--copper); font-weight: 600; }
+
+.toolbar, .form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+  margin: 0 0 16px;
+}
+
+label { display: block; font-size: 0.9rem; margin-bottom: 4px; }
+
+input[type="text"], input[type="number"], input:not([type]), select, textarea {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  min-width: 180px;
+}
+
+textarea { min-width: min(100%, 420px); min-height: 90px; }
+
+input.qty { min-width: 120px; }
+
+.notice {
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin: 0 0 14px;
+  background: #e7f2ea;
+  color: var(--ok);
+}
+
+.notice.error {
+  background: #f8e6e6;
+  color: var(--danger);
+}
+
+.empty {
+  padding: 22px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 1.6rem;
+  font-family: Palatino, Georgia, serif;
+}
+
+@media (max-width: 640px) {
+  .top { padding: 14px; }
+  table, thead, tbody, th, td, tr { display: block; }
+  thead { display: none; }
+  tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  td { border: 0; padding: 4px 12px; }
+  td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+}
